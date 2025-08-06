@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wist - Identificación</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      background-color: #1e1e2f;
+      color: white;
+      padding: 2rem;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+    }
+    h1 {
+      margin-bottom: 1.5rem;
+    }
+    button {
+      display: block;
+      width: 100%;
+      padding: 1rem;
+      margin: 0.5rem 0;
+      font-size: 1.1rem;
+      background-color: #3e8ed0;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:disabled {
+      background-color: gray;
+      cursor: not-allowed;
+    }
+    input {
+      width: calc(100% - 2rem);
+      padding: 0.8rem;
+      margin: 0.5rem 0;
+      font-size: 1rem;
+      border-radius: 5px;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="main">
+    <h1>¿Quién eres?</h1>
+    <div id="buttons">
+      <button onclick="seleccionar('Celia')">Celia</button>
+      <button onclick="seleccionar('Gloria')">Gloria</button>
+      <button onclick="seleccionar('Lucía')">Lucía</button>
+      <button onclick="seleccionar('Florencia')">Florencia</button>
+      <button onclick="seleccionar('Pedro')">Pedro</button>
+      <button onclick="seleccionar('Abraham')">Abraham</button>
+      <button onclick="seleccionar('Víctor')">Víctor</button>
+      <button onclick="seleccionar('Alejandro')">Alejandro</button>
+    </div>
+  </div>
+
+  <div class="container" id="info" style="display: none;">
+    <h1 id="nombre"></h1>
+    <h2 id="numero"></h2>
+    <p id="descripcion"></p>
+    <div id="codigoSection">
+      <h2>Introduce el código de la prueba</h2>
+      <input type="text" id="codigoInput" placeholder="Escribe aquí tu código">
+      <button id="codigoBtn" onclick="verificarCodigo()">Enviar código</button>
+      <p id="feedback"></p>
+      <p id="pista" style="margin-top:1rem; font-weight:bold;"></p>
+    </div>
+  </div>
+
+  <script>
+    const jugadores = {
+      "Celia": { numero: 1, descripcion: "🎭 Celia, eres observadora y meticulosa. Siempre prestas atención a cada detalle." },
+      "Gloria": { numero: 2, descripcion: "🎭 Gloria, eres organizada y responsable. Te encargas de coordinar el material y la logística." },
+      "Lucía": { numero: 3, descripcion: "🎭 Lucía, eres analítica y curiosa. Te gusta investigar y descubrir patrones." },
+      "Florencia": { numero: 4, descripcion: "🎭 Florencia, eres rápida de mente y resolutiva. Controlas bien el tiempo y la estrategia." },
+      "Pedro": { numero: 5, descripcion: "🎭 Pedro, eres creativo y adaptable. Encuentras soluciones originales bajo presión." },
+      "Abraham": { numero: 6, descripcion: "🎭 Abraham, eres técnico y metódico. Manejas bien los dispositivos y la tecnología." },
+      "Víctor": { numero: 7, descripcion: "🎭 Víctor, eres carismático y persuasivo. Sueles liderar con argumentos sólidos." },
+      "Alejandro": { numero: 8, descripcion: "🎭 Alejandro, eres detallista y discreto. Observas sin llamar demasiado la atención." }
+    };
+
+    const codigos = ["68142357","ENTRE VOSOTROS ESTA","EL ASESINO","ES ÉL","VR7"];
+    const pistas = [
+      "Hay papeles por los alrededores si los juntais algo os diran, la ultima palabra el codigo sera",
+      "Entre puntos y rayas le gusta hablar y un mensaje os ha querido dejar.",
+      "Ha esta persona le gusta nadar, competir en carrera y ya veras",
+      "Habeis mirado la casa?",
+
+    ];
+
+    let etapa = 0;
+
+    function seleccionar(nombre) {
+      const jugador = jugadores[nombre];
+      if (!jugador) return;
+      document.getElementById("buttons").style.display = "none";
+      document.getElementById("main").style.display = "none";
+      document.getElementById("info").style.display = "block";
+      document.getElementById("nombre").textContent = nombre;
+      document.getElementById("numero").textContent = "Tu número asignado es: " + jugador.numero;
+      document.getElementById("descripcion").textContent = jugador.descripcion;
+      document.getElementById("codigoSection").style.display = "block";
+      history.pushState(null, document.title, location.href);
+      window.addEventListener('popstate', function () { history.pushState(null, document.title, location.href); });
+    }
+
+    function verificarCodigo() {
+      const input = document.getElementById("codigoInput").value.trim().toUpperCase();
+      const feedback = document.getElementById("feedback");
+      const pistaEl = document.getElementById("pista");
+      if (input === codigos[etapa]) {
+        feedback.textContent = "¡Código correcto!";
+        pistaEl.textContent = pistas[etapa];
+        etapa++;
+        document.getElementById("codigoInput").value = "";
+        if (etapa >= codigos.length) {
+          document.getElementById("codigoBtn").disabled = true;
+          feedback.textContent = "Has completado todas las pruebas. ¡Ya puedes votar!";
+        }
+      } else {
+        feedback.textContent = "Código incorrecto. ¿Seguro que superaste bien la prueba?";
+      }
+    }
+  </script>
+</body>
+</html>
